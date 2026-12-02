@@ -1,4 +1,5 @@
 use laravel::foundation::ApplicationBuilder;
+use laravel::head::{Head, Robots};
 use laravel::{Application, inertia, model};
 
 use crate::http::middleware::{HandleInertiaRequests, example_middleware};
@@ -24,6 +25,13 @@ pub fn configure() -> ApplicationBuilder {
                 web.append(inertia::middleware(HandleInertiaRequests))
                     .append(example_middleware);
             });
+        })
+        .with_head(|head, _| {
+            head.errors(Head::new().robots([Robots::NoIndex, Robots::Follow]));
+
+            head.error(403, Head::new().title("アクセス権限がありません"));
+            head.error(404, Head::new().title("ページが見つかりません"));
+            head.error(500, Head::new().title("サーバーエラー"));
         })
 }
 
