@@ -25,7 +25,7 @@ async fn users_can_register(app: Application) -> laravel::Result<()> {
             ("password_confirmation", "password"),
         ])
         .await
-        .assert_redirect_to("/dashboard")
+        .assert_redirect_to("/projects")
         .assert_authenticated();
 
     app.assert_database_has("users", json!({ "name": "山田 太郎", "email": "taro@example.com" }))
@@ -61,14 +61,14 @@ async fn users_can_log_in(app: Application) -> laravel::Result<()> {
         .form([("email", user.email.as_str()), ("password", "password")])
         .await;
 
-    response.assert_redirect_to("/dashboard").assert_authenticated_as(&user);
+    response.assert_redirect_to("/projects").assert_authenticated_as(&user);
 
-    app.get("/dashboard")
+    app.get("/projects")
         .with_cookies_from(&response)
         .await
         .assert_ok()
         .assert_inertia()
-        .component("Dashboard")
+        .component("projects/Index")
         .equals("auth.user.name", user.name.as_str());
 
     Ok(())
@@ -121,14 +121,14 @@ async fn users_can_log_out(app: Application) -> laravel::Result<()> {
 
 #[laravel::test]
 async fn guests_are_sent_to_the_login_page(app: Application) {
-    app.get("/dashboard").await.assert_redirect_to("/login");
+    app.get("/projects").await.assert_redirect_to("/login");
 }
 
 #[laravel::test]
 async fn signed_in_users_skip_the_landing_page(app: Application) -> laravel::Result<()> {
     let user = User::factory().create().await?;
 
-    app.get("/").acting_as(&user).await.assert_redirect_to("/dashboard");
+    app.get("/").acting_as(&user).await.assert_redirect_to("/projects");
 
     Ok(())
 }

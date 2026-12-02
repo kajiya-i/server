@@ -4,7 +4,7 @@ use laravel::inertia::{self, Page, props};
 use laravel::model::create;
 use laravel::prelude::*;
 
-use crate::http::handlers::dashboard;
+use crate::http::handlers::projects;
 use crate::models::User;
 
 #[laravel::input(fills = User)]
@@ -41,5 +41,5 @@ pub async fn store(auth: Auth<User>, Valid(form): Valid<Registration>) -> larave
     auth.login(&user).await?;
     inertia::flash("toast", "アカウントを作成しました。")?;
 
-    Ok(redirect!(dashboard::show))
+    Ok(redirect!(projects::index))
 }
