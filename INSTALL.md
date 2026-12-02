@@ -31,3 +31,21 @@ laravel new example-app
 ```
 
 詳しくは[公式ページ](https://laravel.com/rust/docs/installation)を確認
+
+## 4. データベースの起動
+
+Docker Desktop の Settings → Resources → WSL Integration で、使用するディストリビューションを有効にしておく。
+
+```sh
+docker compose up -d
+laravel migrate
+```
+
+## 5. 開発サーバーの起動
+
+```sh
+npm install
+laravel dev
+```
+
+http://localhost:8000 を開く。
