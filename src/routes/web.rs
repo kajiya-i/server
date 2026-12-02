@@ -1,8 +1,9 @@
 use laravel::auth::{Authenticate, RedirectIfAuthenticated};
 use laravel::head::Head;
 use laravel::prelude::*;
+use laravel::routing::resource;
 
-use crate::http::handlers::{dashboard, registrations, sessions};
+use crate::http::handlers::{projects, registrations, sessions};
 
 pub fn routes(route: &mut Router) {
     route.middleware(RedirectIfAuthenticated).group(|route| {
@@ -20,9 +21,9 @@ pub fn routes(route: &mut Router) {
     });
 
     route.middleware(Authenticate).group(|route| {
-        route
-            .get("/dashboard", dashboard::show)
-            .with_head(Head::new().title("ダッシュボード"));
+        resource!(projects);
+        resource!(projects::members).scope_bindings();
+
         route.post("/logout", sessions::destroy);
     });
 

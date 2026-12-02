@@ -4,6 +4,14 @@ export interface User {
     email: string;
 }
 
+export interface Project {
+    id: number;
+    owner_id: number;
+    name: string;
+    key: string;
+    description: string | null;
+}
+
 declare module '@inertiajs/core' {
     export interface InertiaConfig {
         sharedPageProps: {

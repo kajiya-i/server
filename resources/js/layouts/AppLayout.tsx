@@ -12,7 +12,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
             <FlashMessage />
             <header className="border-b border-slate-200 bg-white">
                 <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
-                    <Link href="/dashboard">
+                    <Link href="/projects">
                         <Logo />
                     </Link>
                     <div className="flex items-center gap-4 text-sm">
