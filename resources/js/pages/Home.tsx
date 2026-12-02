@@ -1,4 +1,7 @@
-import { usePage } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
+
+import FlashMessage from '@/components/FlashMessage';
+import Logo from '@/components/Logo';
 
 const columns = [
     { name: '未対応', tone: 'bg-slate-400', cards: ['ログイン画面のデザイン', 'API 仕様の確認'] },
@@ -7,15 +10,19 @@ const columns = [
 ];
 
 export default function Home() {
-    const { name } = usePage<{ name: string }>().props;
-
     return (
         <div className="min-h-screen">
-            <header className="mx-auto flex max-w-5xl items-center px-4 py-6">
-                <span className="flex items-center gap-2 text-lg font-bold">
-                    <span className="size-6 rounded-md bg-brand-600" aria-hidden />
-                    {name}
-                </span>
+            <FlashMessage />
+            <header className="mx-auto flex max-w-5xl items-center justify-between px-4 py-6">
+                <Logo />
+                <nav className="flex items-center gap-2 text-sm font-medium">
+                    <Link href="/login" className="rounded-md px-3 py-2 text-slate-700 hover:bg-slate-100">
+                        ログイン
+                    </Link>
+                    <Link href="/register" className="rounded-md bg-brand-600 px-3 py-2 text-white hover:bg-brand-700">
+                        新規登録
+                    </Link>
+                </nav>
             </header>
 
             <main className="mx-auto max-w-5xl px-4 pt-12 pb-24 text-center">
@@ -23,6 +30,12 @@ export default function Home() {
                 <p className="mx-auto mt-6 max-w-xl text-slate-600">
                     プロジェクトごとに課題を登録し、担当者・期限・状態をまとめて管理。カンバンボードで進み具合がひと目でわかります。
                 </p>
+                <Link
+                    href="/register"
+                    className="mt-8 inline-flex rounded-md bg-brand-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-700"
+                >
+                    無料で始める
+                </Link>
 
                 <div className="mt-16 grid gap-4 text-left sm:grid-cols-3" aria-hidden>
                     {columns.map((column) => (
