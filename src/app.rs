@@ -1,5 +1,6 @@
 use laravel::foundation::ApplicationBuilder;
 use laravel::head::{Head, Robots};
+use laravel::prelude::*;
 use laravel::{Application, inertia, model};
 
 use crate::http::middleware::{HandleInertiaRequests, example_middleware};
@@ -24,6 +25,18 @@ pub fn configure() -> ApplicationBuilder {
             middleware.web(|web| {
                 web.append(inertia::middleware(HandleInertiaRequests))
                     .append(example_middleware);
+            });
+        })
+        .with_errors(|errors, _| {
+            errors.respond(|response, _error, request| {
+                if response.status() == 419 && request.header("X-Inertia").is_some() {
+                    return Redirect::back()
+                        .status(303)
+                        .with("status", "ページの有効期限が切れました。もう一度お試しください。")
+                        .into_response();
+                }
+
+                response
             });
         })
         .with_head(|head, _| {
